@@ -1,0 +1,118 @@
+{
+  "name": "Rômulo Lobo",
+  "handle": "romulofebasi",
+  "since": 2014,
+  "place": "MANAUS, BRAZIL",
+  "headline": [
+    "Systems that hold.",
+    "Tools that disappear."
+  ],
+  "lede": [
+    "Software engineer and founder of Febasi. Shipping since 2014,",
+    "mostly in regulated, high-traffic systems. These days: memory",
+    "and tooling for AI agents, compilers, and native apps."
+  ],
+  "groups": [
+    {
+      "key": "fe",
+      "symbol": "Fe",
+      "label": "AGENT INFRASTRUCTURE"
+    },
+    {
+      "key": "ba",
+      "symbol": "Ba",
+      "label": "DEVELOPER TOOLING"
+    },
+    {
+      "key": "si",
+      "symbol": "Si",
+      "label": "PRODUCTS AND PLAYGROUNDS"
+    }
+  ],
+  "elements": [
+    {
+      "group": "fe",
+      "n": 1,
+      "symbol": "Sy",
+      "name": "Synapse",
+      "line": "Operational memory for agents",
+      "stack": "RUST · CLI · MCP",
+      "status": "PUBLIC"
+    },
+    {
+      "group": "fe",
+      "n": 2,
+      "symbol": "So",
+      "name": "Soma",
+      "line": "Supervise agent work",
+      "stack": "SWIFTUI · RUST",
+      "status": "IN DEVELOPMENT"
+    },
+    {
+      "group": "fe",
+      "n": 3,
+      "symbol": "Ki",
+      "name": "Kiln",
+      "line": "HTML motion to video",
+      "stack": "RUST · MCP · HTTP",
+      "status": "IN DEVELOPMENT"
+    },
+    {
+      "group": "ba",
+      "n": 4,
+      "symbol": "In",
+      "name": "Ingot",
+      "line": "Git-native JVM dependencies",
+      "stack": "JAVA · GRADLE · MAVEN",
+      "status": "OPEN SOURCE"
+    },
+    {
+      "group": "ba",
+      "n": 5,
+      "symbol": "Al",
+      "name": "Alloy",
+      "line": "One spec, seven native targets",
+      "stack": "RUST COMPILER · WASM",
+      "status": "PRIVATE"
+    },
+    {
+      "group": "ba",
+      "n": 6,
+      "symbol": "Dk",
+      "name": "Deck Stage",
+      "line": "Slides beside a live phone",
+      "stack": "ELECTRON · OFFLINE",
+      "status": "PRIVATE"
+    },
+    {
+      "group": "si",
+      "n": 7,
+      "symbol": "Ev",
+      "name": "Eved",
+      "line": "Developer operations hub",
+      "stack": "TYPESCRIPT · FASTIFY",
+      "status": "PRIVATE"
+    },
+    {
+      "group": "si",
+      "n": 8,
+      "symbol": "Ru",
+      "name": "Rumo",
+      "line": "Local-first trip planner",
+      "stack": "TYPESCRIPT · SQLITE · MCP",
+      "status": "PERSONAL"
+    },
+    {
+      "group": "si",
+      "n": 9,
+      "symbol": "Mr",
+      "name": "Minerest",
+      "line": "Minecraft network since 2020",
+      "stack": "JAVA · RUST · GCP",
+      "status": "PRIVATE"
+    }
+  ],
+  "symbol": "Ro",
+  "site": "febasi.com.br",
+  "exclude_from_languages": []
+}

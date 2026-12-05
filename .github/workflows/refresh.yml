@@ -1,0 +1,39 @@
+name: refresh
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["src/**"]
+
+permissions:
+  contents: write
+
+concurrency: refresh
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Keep the default GITHUB_TOKEN for checkout: its pushes do not trigger
+      # workflows, which keeps the push trigger on src/** from looping.
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r src/requirements.txt
+      # PROFILE_TOKEN (fine-grained, read-only metadata on all repos) refreshes the
+      # language mix; without it only the public releases list is refreshed.
+      - run: python src/build.py --refresh
+        env:
+          GH_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+      - name: Commit if anything changed
+        run: |
+          git add -A assets src/stats.json README.md
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "chore: refresh profile assets"
+          git pull --rebase
+          git push
