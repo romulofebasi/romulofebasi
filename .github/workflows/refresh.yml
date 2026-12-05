@@ -19,8 +19,8 @@ jobs:
     steps:
       # Keep the default GITHUB_TOKEN for checkout: its pushes do not trigger
       # workflows, which keeps the push trigger on src/** from looping.
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install -r src/requirements.txt
