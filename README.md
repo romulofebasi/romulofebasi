@@ -13,7 +13,7 @@ What you will find here is [Febasi](https://febasi.com.br), the company I run fr
 </picture>
 
 <!-- surface:start -->
-5,900 of my 6,259 contributions in 2026 went to private repositories (94%). The graph below is the visible part of the work.
+5,900 of my 6,261 contributions in 2026 went to private repositories (94%). The graph below is the visible part of the work.
 <!-- surface:end -->
 
 ### Public work
