@@ -21,7 +21,7 @@ Native and Flutter apps, agent tooling and JVM build infrastructure, through [Fe
 
 [febasi.com.br](https://febasi.com.br) · [LinkedIn](https://www.linkedin.com/in/romulo-lobo/) · [X](https://x.com/romulofebasi) · [romulo@febasi.com.br](mailto:romulo@febasi.com.br)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/surface-dark.svg"><img alt="94% of my 6,634 contributions in the last 12 months went to private repositories. The graph below is only the surface." src="./assets/surface-light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/surface-dark.svg"><img alt="94% of my 6,658 contributions in the last 12 months went to private repositories. The graph below is only the surface." src="./assets/surface-light.svg" width="100%"></picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg">
