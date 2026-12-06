@@ -1,0 +1,134 @@
+{
+  "name": "Rômulo Febasi",
+  "symbol": "Ro",
+  "since": 2014,
+  "place": "FEBASI  /  MANAUS, BRAZIL",
+  "headline": [
+    "Built with intention.",
+    "Made to hold."
+  ],
+  "lede": "Software engineer and founder of Febasi. Shipping since 2014 across banking, telecom at 30M+ users, fintech and startups.",
+  "groups": [
+    {
+      "key": "fe",
+      "symbol": "Fe",
+      "label": "AGENT INFRASTRUCTURE"
+    },
+    {
+      "key": "ba",
+      "symbol": "Ba",
+      "label": "DEVELOPER TOOLING"
+    },
+    {
+      "key": "si",
+      "symbol": "Si",
+      "label": "PLATFORMS"
+    }
+  ],
+  "flagships": [
+    {
+      "seal": "eved",
+      "name": "Eved",
+      "pitch": "One workspace to build and operate services: data models with history, roles, APIs and automations.",
+      "status": "Private, v1.5"
+    },
+    {
+      "seal": "synapse",
+      "name": "Synapse",
+      "pitch": "Long-term memory for AI agents, with every change reviewed and signed.",
+      "status": "Public on npm"
+    },
+    {
+      "seal": "soma",
+      "name": "Soma",
+      "pitch": "A native macOS cockpit for running and supervising AI agents.",
+      "status": "In development"
+    },
+    {
+      "seal": "ingot",
+      "name": "Ingot",
+      "pitch": "Private Java libraries straight from git. No registry to run.",
+      "status": "Open source"
+    }
+  ],
+  "trace": [
+    {
+      "seal": "deck",
+      "symbol": "Ds",
+      "name": "Deck Stage",
+      "pitch": "Slides beside a live phone"
+    },
+    {
+      "symbol": "Al",
+      "name": "Alloy",
+      "pitch": "One design spec, every platform",
+      "seal": "alloy"
+    },
+    {
+      "seal": "identity",
+      "symbol": "Id",
+      "name": "Identity",
+      "pitch": "Auth and keys for apps"
+    },
+    {
+      "symbol": "Mr",
+      "name": "Minerest",
+      "pitch": "Minecraft network since 2020",
+      "seal": "minerest"
+    }
+  ],
+  "release_repos": [
+    {
+      "repo": "synapse-releases",
+      "name": "Synapse",
+      "group": "fe",
+      "pitch": "Governed, signed memory for AI agents",
+      "install": "$ npx @febasi/synapse init",
+      "url": "https://github.com/romulofebasi/synapse-releases",
+      "seal": "synapse"
+    },
+    {
+      "repo": "ingot",
+      "name": "Ingot",
+      "group": "ba",
+      "pitch": "Private Java libraries, straight from git",
+      "install": "implementation(ingot(\"github.com/org/lib\"))",
+      "url": "https://github.com/romulofebasi/ingot",
+      "seal": "ingot"
+    }
+  ],
+  "born": 2001,
+  "platforms": [
+    {
+      "name": "Apple",
+      "stack": "SWIFT  ·  SWIFTUI",
+      "group": "fe"
+    },
+    {
+      "name": "Android",
+      "stack": "KOTLIN  ·  COMPOSE",
+      "group": "si"
+    },
+    {
+      "name": "Flutter",
+      "stack": "DART  ·  BLOC  ·  MELOS",
+      "group": "ba"
+    },
+    {
+      "name": "Web",
+      "stack": "TYPESCRIPT  ·  REACT",
+      "group": "ba"
+    },
+    {
+      "name": "JVM",
+      "stack": "JAVA  ·  GRADLE",
+      "group": "ba"
+    },
+    {
+      "name": "Systems",
+      "stack": "RUST  ·  C  ·  LINUX",
+      "group": "fe"
+    }
+  ],
+  "bio": "I build software where downtime is expensive, and tools for the people who build it. Over the years that meant Java game servers, native iOS and Android apps and large Flutter codebases. Today it means Febasi: memory and tooling for AI agents, compilers and native apps, made in Manaus."
+}

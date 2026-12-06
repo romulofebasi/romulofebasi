@@ -1,0 +1,23 @@
+{
+  "releases": [
+    {
+      "repo": "ingot",
+      "name": "Ingot",
+      "tag": "v0.11.1",
+      "url": "https://github.com/romulofebasi/ingot/releases/tag/v0.11.1",
+      "date": "2026-12-05"
+    },
+    {
+      "repo": "synapse-releases",
+      "name": "Synapse",
+      "tag": "v1.5.1",
+      "url": "https://github.com/romulofebasi/synapse-releases/releases/tag/v1.5.1",
+      "date": "2026-10-18"
+    }
+  ],
+  "contributions": {
+    "total": 6634,
+    "private": 6264
+  },
+  "batch": "2026-W49"
+}
