@@ -27,65 +27,51 @@
   ],
   "flagships": [
     {
-      "symbol": "Sy",
-      "name": "Synapse",
-      "group": "fe",
-      "pitch": "Governed, signed memory for AI agents",
-      "detail": "CLI + MCP  ·  NPM @FEBASI/SYNAPSE",
-      "status": "PUBLIC",
-      "public": true
-    },
-    {
-      "symbol": "In",
-      "name": "Ingot",
-      "group": "ba",
-      "pitch": "Git dependencies for Gradle and Maven",
-      "detail": "JAVA  ·  MAVEN CENTRAL  ·  APACHE-2.0",
-      "status": "OPEN SOURCE",
-      "public": true
-    },
-    {
-      "symbol": "So",
-      "name": "Soma",
-      "group": "fe",
-      "pitch": "A macOS cockpit for supervising AI agents",
-      "detail": "SWIFTUI  ·  RUST  ·  ANY CLI AGENT",
-      "status": "IN DEVELOPMENT",
-      "public": false
-    },
-    {
-      "symbol": "Ev",
+      "seal": "eved",
       "name": "Eved",
-      "group": "si",
-      "pitch": "One workspace to build and run services",
-      "detail": "TYPESCRIPT  ·  FASTIFY  ·  RBAC",
-      "status": "v1.5  ·  PRIVATE",
-      "public": false
+      "pitch": "One workspace to build and operate services: data models with history, roles, APIs and automations.",
+      "status": "Private, v1.5"
+    },
+    {
+      "seal": "synapse",
+      "name": "Synapse",
+      "pitch": "Long-term memory for AI agents, with every change reviewed and signed.",
+      "status": "Public on npm"
+    },
+    {
+      "seal": "soma",
+      "name": "Soma",
+      "pitch": "A native macOS cockpit for running and supervising AI agents.",
+      "status": "In development"
+    },
+    {
+      "seal": "ingot",
+      "name": "Ingot",
+      "pitch": "Private Java libraries straight from git. No registry to run.",
+      "status": "Open source"
     }
   ],
   "trace": [
     {
+      "seal": "deck",
       "symbol": "Ds",
       "name": "Deck Stage",
-      "group": "ba",
       "pitch": "Slides beside a live phone"
     },
     {
       "symbol": "Al",
       "name": "Alloy",
-      "group": "ba",
       "pitch": "One design spec, every platform"
     },
     {
+      "seal": "identity",
       "symbol": "Id",
       "name": "Identity",
-      "group": "si",
       "pitch": "Auth and keys for apps"
     },
     {
       "symbol": "Mr",
       "name": "Minerest",
-      "group": "si",
       "pitch": "Minecraft network since 2020"
     }
   ],
@@ -93,20 +79,20 @@
     {
       "repo": "synapse-releases",
       "name": "Synapse",
-      "symbol": "Sy",
       "group": "fe",
       "pitch": "Governed, signed memory for AI agents",
       "install": "$ npx @febasi/synapse init",
-      "url": "https://github.com/romulofebasi/synapse-releases"
+      "url": "https://github.com/romulofebasi/synapse-releases",
+      "seal": "synapse"
     },
     {
       "repo": "ingot",
       "name": "Ingot",
-      "symbol": "In",
       "group": "ba",
       "pitch": "Private Java libraries, straight from git",
       "install": "implementation(ingot(\"github.com/org/lib\"))",
-      "url": "https://github.com/romulofebasi/ingot"
+      "url": "https://github.com/romulofebasi/ingot",
+      "seal": "ingot"
     }
   ],
   "born": 2001,

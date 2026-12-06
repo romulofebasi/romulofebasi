@@ -4,8 +4,10 @@
 //! quarter of that on a phone, so readable text stays at 22px or more.
 
 use std::fmt::Write as _;
+use std::path::Path;
 
 use crate::model::{Profile, ReleaseRepo, Stats};
+use crate::seal;
 use crate::svg::{Doc, Theme};
 use crate::text::{Anchor, Font, Fonts, Style, num};
 
@@ -115,87 +117,79 @@ pub fn cast(fonts: &Fonts, p: &Profile, s: &Stats, t: &Theme) -> String {
 
 // ------------------------------------------------------------------ elements
 
-pub fn elements(fonts: &Fonts, p: &Profile, t: &Theme) -> String {
+/// Seal-led, no boxes: one lead product, three beside it, the rest in a line.
+pub fn elements(fonts: &Fonts, root: &Path, p: &Profile, t: &Theme) -> String {
     let desc = p
         .flagships
         .iter()
-        .map(|e| format!("{}: {} ({}).", e.name, e.pitch, e.status.replace("  ·  ", ", ")))
-        .chain(p.trace.iter().map(|e| format!("Also: {}, {}.", e.name, e.pitch)))
+        .map(|e| format!("{}: {} ({}).", e.name, e.pitch, e.status))
+        .chain(std::iter::once(format!(
+            "Also built: {}.",
+            p.trace.iter().map(|e| format!("{}, {}", e.name, e.pitch.to_lowercase())).collect::<Vec<_>>().join("; ")
+        )))
         .collect::<Vec<_>>()
         .join(" ");
     let mut doc = Doc::new(fonts, W, 0.0, "Elements: what I am building", &desc);
     doc.canvas(t);
     label(&mut doc, M, 72.0, "ELEMENTS  /  WHAT I AM BUILDING", t);
+    let status = |doc: &mut Doc, x: f32, y: f32, s: &str, size: f32| {
+        doc.text(x, y, s, &Style::new(Font::SerifItalic, size, t.faint).class("fade"));
+    };
 
-    let (tw, th, gap) = ((W - 2.0 * M - 20.0) / 2.0, 296.0, 20.0);
-    let top = 104.0;
-    for (i, e) in p.flagships.iter().enumerate() {
-        let x = M + (i % 2) as f32 * (tw + gap);
-        let y = top + (i / 2) as f32 * (th + gap);
-        let c = t.group(&e.group);
-        let delay = 0.1 + i as f32 * 0.1;
-        let _ = write!(doc.body, "<g class=\"cell\" style=\"animation-delay:{delay:.2}s\">");
-        doc.raw(format!(
-            "<rect x=\"{x}\" y=\"{y}\" width=\"{tw}\" height=\"{th}\" rx=\"8\" fill=\"{}\" stroke=\"{}\" stroke-opacity=\".16\"/>\
-             <rect x=\"{x}\" y=\"{y}\" width=\"{tw}\" height=\"6\" fill=\"{c}\"/>",
-            t.elevated, t.rule
-        ));
-        if e.public {
-            doc.raw(format!(
-                "<path class=\"sweep\" d=\"{}\" fill=\"none\" stroke=\"{c}\" stroke-width=\"3\" pathLength=\"100\"/>",
-                round_rect(x, y, tw, th, 8.0)
-            ));
-        }
-        doc.text(x + 32.0, y + 56.0, &format!("{:02}", i + 1), &Style::new(Font::Mono, 26.0, t.faint));
-        let st = if e.public { Style::new(Font::MonoBold, 22.0, c) } else { Style::new(Font::Mono, 22.0, t.faint) };
-        doc.text(x + tw - 32.0, y + 56.0, &e.status, &st.tracking(1.5).anchor(Anchor::End));
-        doc.text(x + 32.0, y + 200.0, &e.symbol, &Style::new(Font::Serif, 150.0, t.ink));
-        let nx = x + 218.0;
-        doc.text(nx, y + 130.0, &e.name, &Style::new(Font::SansBold, 50.0, t.ink));
-        let pitch = Style::new(Font::Sans, 29.0, t.ink);
-        max_lines(&doc, "pitch", &e.pitch, &pitch, tw - 218.0 - 32.0, 2);
-        doc.paragraph(nx, y + 176.0, &e.pitch, &pitch, tw - 218.0 - 32.0, 37.0);
-        doc.text(x + 32.0, y + th - 32.0, &e.detail, &Style::new(Font::Mono, 22.0, t.faint).tracking(0.5));
-        doc.raw("</g>");
+    // Lead product.
+    let lead = &p.flagships[0];
+    let (ly, ls) = (116.0, 196.0);
+    seal::draw(&mut doc, root, &lead.seal, M, ly, ls, "stamp");
+    let lx = M + ls + 52.0;
+    doc.text(lx, ly + 100.0, &lead.name, &Style::new(Font::Serif, 112.0, t.ink).class("fade"));
+    let pitch = Style::new(Font::Sans, 32.0, t.ink).class("fade");
+    max_lines(&doc, "lead pitch", &lead.pitch, &pitch, W - M - lx, 2);
+    let last = doc.paragraph(lx, ly + 158.0, &lead.pitch, &pitch, W - M - lx, 44.0);
+    status(&mut doc, lx, last + 50.0, &lead.status, 30.0);
+    let mut y = (last + 50.0).max(ly + ls) + 84.0;
+
+    // The next three, in columns.
+    let rest = &p.flagships[1..];
+    let n = rest.len() as f32;
+    let gap = 56.0;
+    let cw = (W - 2.0 * M - gap * (n - 1.0)) / n;
+    let cs = 112.0;
+    let pitch = Style::new(Font::Sans, 26.0, t.ink).class("fade");
+    let lines = rest.iter().map(|e| doc.wrap(&e.pitch, &pitch, cw).len()).max().unwrap_or(1);
+    assert!(lines <= 3, "a flagship pitch wraps to {lines} lines; shorten it");
+    for (i, e) in rest.iter().enumerate() {
+        let x = M + i as f32 * (cw + gap);
+        seal::draw(&mut doc, root, &e.seal, x, y, cs, "stamp");
+        doc.text(x, y + cs + 74.0, &e.name, &Style::new(Font::Serif, 64.0, t.ink).class("fade"));
+        doc.paragraph(x, y + cs + 124.0, &e.pitch, &pitch, cw, 36.0);
+        status(&mut doc, x, y + cs + 124.0 + 36.0 * (lines as f32 - 1.0) + 50.0, &e.status, 26.0);
     }
+    y += cs + 124.0 + 36.0 * (lines as f32 - 1.0) + 50.0 + 92.0;
 
-    // Legend for the groups.
-    let ly = top + 2.0 * th + gap + 66.0;
-    let mut lx = M;
-    for g in &p.groups {
-        doc.text(lx, ly, &g.symbol, &Style::new(Font::SerifItalic, 44.0, t.group(&g.key)));
-        lx += 58.0;
-        lx += doc.text(lx, ly - 6.0, &g.label, &Style::new(Font::Mono, 22.0, t.faint).tracking(1.0)) + 52.0;
-    }
-
-    // Trace elements.
-    let ty = ly + 76.0;
-    label(&mut doc, M, ty, "TRACE ELEMENTS  /  ALSO BUILT", t);
+    // Everything else, on one line.
+    label(&mut doc, M, y, "ALSO BUILT", t);
+    y += 32.0;
     let n = p.trace.len() as f32;
-    let (sw, sh, sg) = ((W - 2.0 * M - (n - 1.0) * 16.0) / n, 214.0, 16.0);
+    let iw = (W - 2.0 * M) / n;
+    let ts = 72.0;
+    let tp = Style::new(Font::Sans, 24.0, t.faint).class("fade");
     for (i, e) in p.trace.iter().enumerate() {
-        let x = M + i as f32 * (sw + sg);
-        let y = ty + 28.0;
-        let c = t.group(&e.group);
-        let delay = 0.5 + i as f32 * 0.08;
-        let _ = write!(doc.body, "<g class=\"cell\" style=\"animation-delay:{delay:.2}s\">");
-        doc.raw(format!(
-            "<rect x=\"{x}\" y=\"{y}\" width=\"{sw}\" height=\"{sh}\" rx=\"8\" fill=\"{}\" stroke=\"{}\" stroke-opacity=\".16\"/>\
-             <rect x=\"{x}\" y=\"{y}\" width=\"{sw}\" height=\"5\" fill=\"{c}\"/>",
-            t.elevated, t.rule
-        ));
-        let sym = doc.text(x + 24.0, y + 86.0, &e.symbol, &Style::new(Font::Serif, 74.0, t.ink));
-        doc.text(x + 24.0 + sym + 14.0, y + 78.0, &e.name, &Style::new(Font::SansBold, 29.0, t.ink));
-        let pitch = Style::new(Font::Sans, 26.0, t.faint);
-        max_lines(&doc, "trace pitch", &e.pitch, &pitch, sw - 48.0, 2);
-        doc.paragraph(x + 24.0, y + 140.0, &e.pitch, &pitch, sw - 48.0, 34.0);
-        doc.raw("</g>");
+        let x = M + i as f32 * iw;
+        match &e.seal {
+            Some(name) => seal::draw(&mut doc, root, name, x, y, ts, "stamp"),
+            None => seal::monogram(&mut doc, t, &e.symbol, x, y, ts, "stamp"),
+        }
+        let tx = x + ts + 16.0;
+        doc.text(tx, y + ts / 2.0 + 10.0, &e.name, &Style::new(Font::SansBold, 28.0, t.ink).class("fade"));
+        max_lines(&doc, "trace pitch", &e.pitch, &tp, iw - 32.0, 2);
+        doc.paragraph(x, y + ts + 40.0, &e.pitch, &tp, iw - 32.0, 30.0);
     }
-    doc.h = ty + 28.0 + sh + 48.0;
+    doc.h = y + ts + 40.0 + 30.0 + 56.0;
 
     doc.motion(&format!(
-        ".cell{{animation:settle .6s {EASE} both;}}@keyframes settle{{from{{opacity:0;transform:translateY(-14px);}}}}\
-         .sweep{{stroke-dasharray:100;animation:sweep 1.2s ease-in-out 1s both;}}@keyframes sweep{{from{{stroke-dashoffset:100;}}}}"
+        ".stamp{{transform-box:fill-box;transform-origin:50% 50%;animation:stamp .7s {EASE} both;}}\
+         @keyframes stamp{{from{{opacity:0;transform:scale(1.12);}}}}\
+         .fade{{animation:fade .8s ease-out .35s both;}}@keyframes fade{{from{{opacity:0;}}}}"
     ));
     doc.finish()
 }
@@ -203,51 +197,67 @@ pub fn elements(fonts: &Fonts, p: &Profile, t: &Theme) -> String {
 // ------------------------------------------------------------------ specimens
 
 /// One clickable card per public repository; the README wraps each in a link.
-pub fn specimen(fonts: &Fonts, r: &ReleaseRepo, s: &Stats, t: &Theme) -> String {
-    let (w, h) = (632.0, 420.0);
+pub fn specimen(fonts: &Fonts, root: &Path, r: &ReleaseRepo, s: &Stats, t: &Theme) -> String {
+    let (w, h) = (632.0, 400.0);
     let release = s.releases.iter().find(|x| x.repo == r.repo);
-    let version = release.map(|x| format!("{}  ·  {}", x.tag, x.date)).unwrap_or_default();
-    let desc = format!("{}: {}. Latest release {}. Install: {}", r.name, r.pitch, version.replace("  ·  ", ", "), r.install);
+    let version = release.map(|x| format!("{}, released {}", x.tag, x.date)).unwrap_or_default();
+    let desc = format!("{}: {}. {}. Install: {}", r.name, r.pitch, version, r.install);
     let mut doc = Doc::new(fonts, w, h, &format!("{}, public", r.name), &desc);
     doc.canvas(t);
     let c = t.group(&r.group);
-    let m = 28.0;
+    let m = 24.0;
     doc.raw(format!(
-        "<rect x=\"{m}\" y=\"{m}\" width=\"{}\" height=\"{}\" rx=\"8\" fill=\"{}\"/>\
-         <path class=\"sweep\" d=\"{}\" fill=\"none\" stroke=\"{c}\" stroke-width=\"3\" pathLength=\"100\"/>\
-         <rect x=\"{m}\" y=\"{m}\" width=\"{}\" height=\"6\" fill=\"{c}\"/>",
+        "<rect x=\"{m}\" y=\"{m}\" width=\"{}\" height=\"{}\" rx=\"14\" fill=\"{}\" stroke=\"{}\" stroke-opacity=\".18\"/>\
+         <path class=\"sweep\" d=\"{}\" fill=\"none\" stroke=\"{c}\" stroke-width=\"2.5\" pathLength=\"100\"/>",
         w - 2.0 * m,
         h - 2.0 * m,
         t.elevated,
-        round_rect(m, m, w - 2.0 * m, h - 2.0 * m, 8.0),
-        w - 2.0 * m
+        t.rule,
+        round_rect(m, m, w - 2.0 * m, h - 2.0 * m, 14.0),
     ));
-    let x = m + 28.0;
-    let right = w - m - 28.0;
-    doc.text(x, m + 56.0, "PUBLIC", &Style::new(Font::MonoBold, 22.0, c).tracking(2.0));
-    doc.text(right, m + 56.0, "OPEN  \u{2197}", &Style::new(Font::MonoBold, 22.0, c).tracking(2.0).anchor(Anchor::End));
-    doc.text(x, m + 196.0, &r.symbol, &Style::new(Font::Serif, 140.0, t.ink));
-    let nx = x + 190.0;
-    doc.text(nx, m + 132.0, &r.name, &Style::new(Font::SansBold, 48.0, t.ink));
+    let x = m + 32.0;
+    let right = w - m - 32.0;
+    seal::draw(&mut doc, root, &r.seal, x, m + 32.0, 104.0, "seal");
+    let nx = x + 104.0 + 28.0;
+    doc.text(nx, m + 84.0, &r.name, &Style::new(Font::Serif, 60.0, t.ink));
+    doc.text(nx, m + 122.0, &version, &Style::new(Font::SerifItalic, 24.0, t.faint));
+    doc.text(right, m + 54.0, "\u{2197}", &Style::new(Font::Sans, 30.0, c).anchor(Anchor::End));
     let pitch = Style::new(Font::Sans, 28.0, t.ink);
-    max_lines(&doc, "specimen pitch", &r.pitch, &pitch, right - nx, 2);
-    doc.paragraph(nx, m + 176.0, &r.pitch, &pitch, right - nx, 36.0);
-    doc.text(x, m + 262.0, &version, &Style::new(Font::Mono, 24.0, t.faint));
+    max_lines(&doc, "specimen pitch", &r.pitch, &pitch, right - x, 2);
+    doc.paragraph(x, m + 196.0, &r.pitch, &pitch, right - x, 38.0);
 
     // Install command, shrunk to fit the card if needed.
-    let by = h - m - 76.0;
+    let by = h - m - 32.0 - 54.0;
     doc.raw(format!(
-        "<rect x=\"{x}\" y=\"{by}\" width=\"{}\" height=\"52\" rx=\"6\" fill=\"{}\"/>",
+        "<rect x=\"{x}\" y=\"{by}\" width=\"{}\" height=\"54\" rx=\"8\" fill=\"{}\"/>",
         right - x,
         t.band
     ));
     let mut size = 22.0;
-    let cmd = r.install.clone();
-    while size > 14.0 && doc.measure(&cmd, &Style::new(Font::Mono, size, t.ink)) > right - x - 36.0 {
+    while size > 14.0 && doc.measure(&r.install, &Style::new(Font::Mono, size, t.ink)) > right - x - 40.0 {
         size -= 1.0;
     }
-    doc.text(x + 18.0, by + 34.0, &cmd, &Style::new(Font::Mono, size, "#f4f1ea"));
+    doc.text(x + 20.0, by + 35.0, &r.install, &Style::new(Font::Mono, size, "#f4f1ea"));
     doc.motion(".sweep{stroke-dasharray:100;animation:sweep 1.2s ease-in-out .3s both;}@keyframes sweep{from{stroke-dashoffset:100;}}");
+    doc.finish()
+}
+
+// ------------------------------------------------------------------ divider
+
+/// Separates the private story above from the public work below.
+pub fn divider(fonts: &Fonts, t: &Theme) -> String {
+    let mut doc = Doc::new(fonts, W, 170.0, "Above the surface", "Above the surface: what you can open, install and read today.");
+    doc.canvas(t);
+    doc.raw(format!(
+        "<rect class=\"line\" x=\"{M}\" y=\"60\" width=\"{}\" height=\"3\" fill=\"{}\"/>",
+        W - 2.0 * M,
+        t.ink
+    ));
+    doc.text(M, 124.0, "Above the surface.", &Style::new(Font::Serif, 52.0, t.ink));
+    doc.text(W - M, 120.0, "What you can open, install and read today.", &Style::new(Font::SerifItalic, 30.0, t.faint).anchor(Anchor::End));
+    doc.motion(&format!(
+        ".line{{transform-box:fill-box;transform-origin:0 50%;animation:draw 1s {EASE} both;}}@keyframes draw{{from{{transform:scaleX(0);}}}}"
+    ));
     doc.finish()
 }
 

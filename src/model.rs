@@ -24,25 +24,22 @@ pub struct Profile {
 pub struct Group {
     pub key: String,
     pub symbol: String,
-    pub label: String,
 }
 
 #[derive(Deserialize)]
 pub struct Element {
-    pub symbol: String,
+    pub seal: String,
     pub name: String,
-    pub group: String,
     pub pitch: String,
-    pub detail: String,
     pub status: String,
-    pub public: bool,
 }
 
 #[derive(Deserialize)]
 pub struct Trace {
+    #[serde(default)]
+    pub seal: Option<String>,
     pub symbol: String,
     pub name: String,
-    pub group: String,
     pub pitch: String,
 }
 
@@ -57,7 +54,7 @@ pub struct Platform {
 pub struct ReleaseRepo {
     pub repo: String,
     pub name: String,
-    pub symbol: String,
+    pub seal: String,
     pub group: String,
     pub pitch: String,
     pub install: String,

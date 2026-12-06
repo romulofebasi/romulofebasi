@@ -10,8 +10,6 @@
   <img alt="{{ELEMENTS_ALT}}" src="./assets/elements-light.svg" width="100%">
 </picture>
 
-{{SPECIMENS}}
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/structure-dark.svg">
   <img alt="{{STRUCTURE_ALT}}" src="./assets/structure-light.svg" width="100%">
@@ -24,5 +22,12 @@ Native and Flutter apps, agent tooling and JVM build infrastructure, through [Fe
 [febasi.com.br](https://febasi.com.br) · [LinkedIn](https://www.linkedin.com/in/romulo-lobo/) · [X](https://x.com/romulofebasi) · [romulo@febasi.com.br](mailto:romulo@febasi.com.br)
 
 {{SURFACE}}
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg">
+  <img alt="Above the surface: what you can open, install and read today." src="./assets/divider-light.svg" width="100%">
+</picture>
+
+{{SPECIMENS}}
 
 <sub>Every image here is drawn by a small Rust program in <a href="./src">src/</a>: text is shaped and outlined into the SVG, so nothing is fetched at view time. A weekly workflow keeps the numbers current.</sub>

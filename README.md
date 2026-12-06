@@ -7,11 +7,8 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/elements-dark.svg">
-  <img alt="Elements, what I am building. Synapse: Governed, signed memory for AI agents (PUBLIC). Ingot: Git dependencies for Gradle and Maven (OPEN SOURCE). Soma: A macOS cockpit for supervising AI agents (IN DEVELOPMENT). Eved: One workspace to build and run services (v1.5, PRIVATE). Also built: Deck Stage, Slides beside a live phone; Alloy, One design spec, every platform; Identity, Auth and keys for apps; Minerest, Minecraft network since 2020." src="./assets/elements-light.svg" width="100%">
+  <img alt="Elements, what I am building. Eved: One workspace to build and operate services: data models with history, roles, APIs and automations. (Private, v1.5). Synapse: Long-term memory for AI agents, with every change reviewed and signed. (Public on npm). Soma: A native macOS cockpit for running and supervising AI agents. (In development). Ingot: Private Java libraries straight from git. No registry to run. (Open source). Also built: Deck Stage, Slides beside a live phone; Alloy, One design spec, every platform; Identity, Auth and keys for apps; Minerest, Minecraft network since 2020." src="./assets/elements-light.svg" width="100%">
 </picture>
-
-<a href="https://github.com/romulofebasi/synapse-releases"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/specimen-synapse-releases-dark.svg"><img alt="Synapse, public: Governed, signed memory for AI agents. Latest release v1.5.1 on 2026-10-18. Install with $ npx @febasi/synapse init" src="./assets/specimen-synapse-releases-light.svg" width="49%"></picture></a>
-<a href="https://github.com/romulofebasi/ingot"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/specimen-ingot-dark.svg"><img alt="Ingot, public: Private Java libraries, straight from git. Latest release v0.11.1 on 2026-12-05. Install with implementation(ingot(&quot;github.com/org/lib&quot;))" src="./assets/specimen-ingot-light.svg" width="49%"></picture></a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/structure-dark.svg">
@@ -25,5 +22,13 @@ Native and Flutter apps, agent tooling and JVM build infrastructure, through [Fe
 [febasi.com.br](https://febasi.com.br) · [LinkedIn](https://www.linkedin.com/in/romulo-lobo/) · [X](https://x.com/romulofebasi) · [romulo@febasi.com.br](mailto:romulo@febasi.com.br)
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/surface-dark.svg"><img alt="94% of my 6,634 contributions in the last 12 months went to private repositories. The graph below is only the surface." src="./assets/surface-light.svg" width="100%"></picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg">
+  <img alt="Above the surface: what you can open, install and read today." src="./assets/divider-light.svg" width="100%">
+</picture>
+
+<a href="https://github.com/romulofebasi/synapse-releases"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/specimen-synapse-releases-dark.svg"><img alt="Synapse, public: Governed, signed memory for AI agents. Latest release v1.5.1 on 2026-10-18. Install with $ npx @febasi/synapse init" src="./assets/specimen-synapse-releases-light.svg" width="49%"></picture></a>
+<a href="https://github.com/romulofebasi/ingot"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/specimen-ingot-dark.svg"><img alt="Ingot, public: Private Java libraries, straight from git. Latest release v0.11.1 on 2026-12-05. Install with implementation(ingot(&quot;github.com/org/lib&quot;))" src="./assets/specimen-ingot-light.svg" width="49%"></picture></a>
 
 <sub>Every image here is drawn by a small Rust program in <a href="./src">src/</a>: text is shaped and outlined into the SVG, so nothing is fetched at view time. A weekly workflow keeps the numbers current.</sub>

@@ -6,6 +6,7 @@
 mod model;
 mod panels;
 mod refresh;
+mod seal;
 mod svg;
 mod text;
 
@@ -44,11 +45,12 @@ fn main() {
     for t in &THEMES {
         let mut files = vec![
             ("cast".to_string(), panels::cast(&fonts, &profile, &stats, t)),
-            ("elements".to_string(), panels::elements(&fonts, &profile, t)),
+            ("elements".to_string(), panels::elements(&fonts, root, &profile, t)),
+            ("divider".to_string(), panels::divider(&fonts, t)),
             ("structure".to_string(), panels::structure(&fonts, &profile, t)),
         ];
         for r in &profile.release_repos {
-            files.push((format!("specimen-{}", r.repo), panels::specimen(&fonts, r, &stats, t)));
+            files.push((format!("specimen-{}", r.repo), panels::specimen(&fonts, root, r, &stats, t)));
         }
         if let Some(s) = panels::surface(&fonts, &stats, t) {
             files.push(("surface".to_string(), s));
@@ -86,7 +88,7 @@ fn write_readme(root: &Path, p: &Profile, s: &Stats) {
         "Elements, what I am building. {} Also built: {}.",
         p.flagships
             .iter()
-            .map(|e| format!("{}: {} ({}).", e.name, e.pitch, e.status.replace("  ·  ", ", ")))
+            .map(|e| format!("{}: {} ({}).", e.name, e.pitch, e.status))
             .collect::<Vec<_>>()
             .join(" "),
         p.trace.iter().map(|e| format!("{}, {}", e.name, e.pitch)).collect::<Vec<_>>().join("; ")

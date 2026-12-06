@@ -81,6 +81,7 @@ pub struct Doc<'f> {
     defs: String,
     css: String,
     motion: String,
+    ids: u32,
 }
 
 impl<'f> Doc<'f> {
@@ -95,7 +96,14 @@ impl<'f> Doc<'f> {
             defs: String::new(),
             css: String::new(),
             motion: String::new(),
+            ids: 0,
         }
+    }
+
+    /// A number unique within this document, for prefixing ids.
+    pub fn next_id(&mut self) -> u32 {
+        self.ids += 1;
+        self.ids
     }
 
     pub fn raw(&mut self, s: impl AsRef<str>) {
