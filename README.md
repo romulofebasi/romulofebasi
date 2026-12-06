@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-  <img alt="Rômulo Lobo. Systems that hold. Tools that disappear. Software engineer and founder of Febasi, in Manaus, Brazil. Shipping since 2014, mostly in regulated, high-traffic systems." src="./assets/hero-light.svg" width="100%">
+  <img alt="Rômulo Lobo. Systems that hold. Tools that disappear. Software engineer and founder of Febasi, in Manaus, Brazil. Shipping since 2014 across banking, telecom at 30M+ users, fintech and startups." src="./assets/hero-light.svg" width="100%">
 </picture>
 
 I build software where downtime is expensive, and tools for the people who build it. Since 2014 that has meant Java game servers, iOS apps, banking systems, a national telecom's self-service app used by tens of millions, fintech and early-stage startups.
