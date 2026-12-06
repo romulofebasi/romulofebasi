@@ -1,90 +1,4 @@
 {
-  "languages": [
-    [
-      "Java",
-      36120798
-    ],
-    [
-      "TypeScript",
-      12267232
-    ],
-    [
-      "Swift",
-      4835318
-    ],
-    [
-      "Rust",
-      4629055
-    ],
-    [
-      "JavaScript",
-      3557493
-    ],
-    [
-      "Vue",
-      1406453
-    ],
-    [
-      "Python",
-      1334241
-    ],
-    [
-      "PLpgSQL",
-      919793
-    ],
-    [
-      "Dart",
-      900583
-    ],
-    [
-      "Shell",
-      592342
-    ],
-    [
-      "CSS",
-      363218
-    ],
-    [
-      "MDX",
-      347360
-    ],
-    [
-      "HTML",
-      211676
-    ],
-    [
-      "Kotlin",
-      115946
-    ],
-    [
-      "GLSL",
-      51307
-    ],
-    [
-      "Fluent",
-      47638
-    ],
-    [
-      "PowerShell",
-      38934
-    ],
-    [
-      "Dockerfile",
-      16701
-    ],
-    [
-      "Mermaid",
-      9856
-    ],
-    [
-      "Lua",
-      9097
-    ],
-    [
-      "Go Template",
-      2300
-    ]
-  ],
   "releases": [
     {
       "repo": "ingot",
@@ -94,31 +8,16 @@
       "date": "2026-12-05"
     },
     {
-      "repo": "ingot",
-      "name": "Ingot",
-      "tag": "v0.10.0",
-      "url": "https://github.com/romulofebasi/ingot/releases/tag/v0.10.0",
-      "date": "2026-12-04"
-    },
-    {
       "repo": "synapse-releases",
       "name": "Synapse",
       "tag": "v1.5.1",
       "url": "https://github.com/romulofebasi/synapse-releases/releases/tag/v1.5.1",
       "date": "2026-10-18"
-    },
-    {
-      "repo": "synapse-releases",
-      "name": "Synapse",
-      "tag": "v1.5.0",
-      "url": "https://github.com/romulofebasi/synapse-releases/releases/tag/v1.5.0",
-      "date": "2026-10-18"
     }
   ],
   "contributions": {
-    "year": 2026,
-    "total": 6267,
-    "private": 5900
+    "total": 6634,
+    "private": 6264
   },
-  "refreshed": "2026-12"
+  "batch": "2026-W49"
 }

@@ -21,12 +21,12 @@ const BUDGET: usize = 160 * 1024;
 
 fn main() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
-    let profile: Profile = serde_json::from_str(&read(root, "data/profile.json")).expect("data/profile.json");
+    let profile: Profile = serde_json::from_str(&read(root, "data/profile.json")).expect("data/profile.json is invalid");
     let stats_path = root.join("data/stats.json");
-    let mut stats: Stats = fs::read_to_string(&stats_path)
-        .ok()
-        .and_then(|s| serde_json::from_str(&s).ok())
-        .unwrap_or_default();
+    let mut stats: Stats = match fs::read_to_string(&stats_path) {
+        Ok(s) => serde_json::from_str(&s).expect("data/stats.json is invalid"),
+        Err(_) => Stats::default(),
+    };
     for r in &mut stats.releases {
         if let Some(rr) = profile.release_repos.iter().find(|x| x.repo == r.repo) {
             r.name = rr.name.clone();
@@ -43,18 +43,19 @@ fn main() {
     let mut over = Vec::new();
     for t in &THEMES {
         let mut files = vec![
-            ("cast", panels::cast(&fonts, &profile, t)),
-            ("elements", panels::elements(&fonts, &profile, t)),
-            ("structure", panels::structure(&fonts, &profile, t)),
-            ("yield", panels::yield_(&fonts, &profile, &stats, t)),
-            ("spectrum", panels::spectrum(&fonts, &stats, t)),
+            ("cast".to_string(), panels::cast(&fonts, &profile, &stats, t)),
+            ("elements".to_string(), panels::elements(&fonts, &profile, t)),
+            ("structure".to_string(), panels::structure(&fonts, &profile, t)),
         ];
+        for r in &profile.release_repos {
+            files.push((format!("specimen-{}", r.repo), panels::specimen(&fonts, r, &stats, t)));
+        }
         if let Some(s) = panels::surface(&fonts, &stats, t) {
-            files.push(("surface", s));
+            files.push(("surface".to_string(), s));
         }
         for (name, svg) in files {
             let file = format!("{name}-{}.svg", t.name);
-            println!("assets/{file:<22} {:>4} KiB", svg.len() / 1024);
+            println!("assets/{file:<34} {:>4} KiB", svg.len() / 1024);
             if svg.len() > BUDGET {
                 over.push(file.clone());
             }
@@ -72,48 +73,52 @@ fn read(root: &Path, rel: &str) -> String {
     fs::read_to_string(root.join(rel)).unwrap_or_else(|e| panic!("{rel}: {e}"))
 }
 
+fn picture(name: &str, alt: &str, width: &str) -> String {
+    format!(
+        "<picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"./assets/{name}-dark.svg\"><img alt=\"{}\" src=\"./assets/{name}-light.svg\" width=\"{width}\"></picture>",
+        esc(alt)
+    )
+}
+
 fn write_readme(root: &Path, p: &Profile, s: &Stats) {
-    let cast = format!("{}. {} {} {}", p.name, p.headline[0], p.headline[1], p.lede);
+    let cast = format!("{}. {} {} {} {}", p.name, p.headline[0], p.headline[1], p.lede, p.bio);
     let elements = format!(
         "Elements, what I am building. {} Also built: {}.",
-        p.flagships.iter().map(|e| format!("{}: {} ({}).", e.name, e.pitch, e.status.to_lowercase())).collect::<Vec<_>>().join(" "),
-        p.trace.iter().map(|e| format!("{}, {}", e.name, e.pitch.to_lowercase())).collect::<Vec<_>>().join("; ")
+        p.flagships
+            .iter()
+            .map(|e| format!("{}: {} ({}).", e.name, e.pitch, e.status.replace("  ·  ", ", ")))
+            .collect::<Vec<_>>()
+            .join(" "),
+        p.trace.iter().map(|e| format!("{}, {}", e.name, e.pitch)).collect::<Vec<_>>().join("; ")
     );
-    let yield_ = format!(
-        "Recent releases: {}. Currently forging: {}.",
-        s.releases.iter().map(|r| format!("{} {} on {}", r.name, r.tag, r.date)).collect::<Vec<_>>().join(", "),
-        p.forging
+    let structure = format!(
+        "Platforms I ship to: {}.",
+        p.platforms.iter().map(|x| x.name.as_str()).collect::<Vec<_>>().join(", ")
     );
-    let total: u64 = s.languages.iter().map(|(_, b)| b).sum::<u64>().max(1);
-    let spectrum = format!(
-        "Languages by bytes in my own repositories pushed to in the last 12 months: {}.",
-        s.languages.iter().take(5).map(|(n, b)| format!("{n} {:.0}%", *b as f64 * 100.0 / total as f64)).collect::<Vec<_>>().join(", ")
-    );
-    let surface = match &s.contributions {
-        Some(c) if c.total > 0 => format!(
-            "<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"./assets/surface-dark.svg\">\n  <img alt=\"{}\" src=\"./assets/surface-light.svg\" width=\"100%\">\n</picture>",
-            esc(&format!(
-                "{}% of my {} contributions in {} went to private repositories. The graph below is only the surface.",
-                (c.private as f64 * 100.0 / c.total as f64).round(),
-                panels::thousands(c.total),
-                c.year
-            ))
-        ),
-        _ => String::new(),
-    };
+    let specimens = p
+        .release_repos
+        .iter()
+        .map(|r| {
+            let rel = s.releases.iter().find(|x| x.repo == r.repo);
+            let alt = format!(
+                "{}, public: {}.{} Install with {}",
+                r.name,
+                r.pitch,
+                rel.map(|x| format!(" Latest release {} on {}.", x.tag, x.date)).unwrap_or_default(),
+                r.install
+            );
+            format!("<a href=\"{}\">{}</a>", r.url, picture(&format!("specimen-{}", r.repo), &alt, "49%"))
+        })
+        .collect::<Vec<_>>()
+        .join("\n");
+    let surface = panels::surface_sentence(s)
+        .map(|(_, sentence)| picture("surface", &format!("{sentence} The graph below is only the surface."), "100%"))
+        .unwrap_or_default();
     let out = read(root, "data/README.md.tpl")
         .replace("{{CAST_ALT}}", &esc(&cast))
         .replace("{{ELEMENTS_ALT}}", &esc(&elements))
-        .replace("{{YIELD_ALT}}", &esc(&yield_))
-        .replace("{{SPECTRUM_ALT}}", &esc(&spectrum))
-        .replace(
-            "{{STRUCTURE_ALT}}",
-            &esc(&format!(
-                "Platforms I ship to: {}. {}",
-                p.platforms.iter().map(|x| x.name.as_str()).collect::<Vec<_>>().join(", "),
-                p.structure_note
-            )),
-        )
+        .replace("{{STRUCTURE_ALT}}", &esc(&structure))
+        .replace("{{SPECIMENS}}", &specimens)
         .replace("{{SURFACE}}", &surface);
     fs::write(root.join("README.md"), out).unwrap();
 }

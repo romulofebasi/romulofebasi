@@ -12,15 +12,12 @@ pub struct Profile {
     pub place: String,
     pub headline: [String; 2],
     pub lede: String,
+    pub bio: String,
     pub groups: Vec<Group>,
     pub flagships: Vec<Element>,
     pub trace: Vec<Trace>,
-    pub forging: String,
     pub platforms: Vec<Platform>,
-    pub structure_note: String,
     pub release_repos: Vec<ReleaseRepo>,
-    #[serde(default)]
-    pub exclude_from_languages: Vec<String>,
 }
 
 #[derive(Deserialize)]
@@ -50,23 +47,32 @@ pub struct Trace {
 }
 
 #[derive(Deserialize)]
+pub struct Platform {
+    pub name: String,
+    pub stack: String,
+}
+
+/// A public repository shown as a clickable specimen card.
+#[derive(Deserialize)]
 pub struct ReleaseRepo {
     pub repo: String,
     pub name: String,
+    pub symbol: String,
     pub group: String,
+    pub pitch: String,
+    pub install: String,
+    pub url: String,
 }
 
 #[derive(Serialize, Deserialize, Default)]
 pub struct Stats {
     #[serde(default)]
-    pub languages: Vec<(String, u64)>,
-    #[serde(default)]
     pub releases: Vec<Release>,
     #[serde(default)]
     pub contributions: Option<Contributions>,
-    /// Month of the last language refresh, shown on the spectrum.
+    /// ISO week of the last refresh, stamped on the hero.
     #[serde(default)]
-    pub refreshed: String,
+    pub batch: String,
 }
 
 #[derive(Serialize, Deserialize, Clone)]
@@ -81,16 +87,6 @@ pub struct Release {
 
 #[derive(Serialize, Deserialize)]
 pub struct Contributions {
-    pub year: i32,
     pub total: u64,
     pub private: u64,
-}
-
-#[derive(Deserialize)]
-pub struct Platform {
-    pub name: String,
-    pub stack: String,
-    pub group: String,
-    #[serde(default)]
-    pub star: bool,
 }

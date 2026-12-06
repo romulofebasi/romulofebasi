@@ -4,10 +4,10 @@
   "since": 2014,
   "place": "FEBASI  /  MANAUS, BRAZIL",
   "headline": [
-    "Systems that hold.",
-    "Tools that disappear."
+    "Built with intention.",
+    "Made to hold."
   ],
-  "lede": "Software engineer and founder of Febasi. Shipping since 2014 across banking, telecom at 30M+ users, fintech and startups. These days: memory and tooling for AI agents, compilers, and native apps.",
+  "lede": "Software engineer and founder of Febasi. Shipping since 2014 across banking, telecom at 30M+ users, fintech and startups.",
   "groups": [
     {
       "key": "fe",
@@ -57,8 +57,8 @@
       "symbol": "Ev",
       "name": "Eved",
       "group": "si",
-      "pitch": "One workspace to build and operate services",
-      "detail": "TYPESCRIPT  ·  RBAC  ·  SCHEMA HISTORY",
+      "pitch": "One workspace to build and run services",
+      "detail": "TYPESCRIPT  ·  FASTIFY  ·  RBAC",
       "status": "v1.5  ·  PRIVATE",
       "public": false
     }
@@ -74,13 +74,13 @@
       "symbol": "Al",
       "name": "Alloy",
       "group": "ba",
-      "pitch": "One design source, every platform"
+      "pitch": "One design spec, every platform"
     },
     {
       "symbol": "Id",
       "name": "Identity",
       "group": "si",
-      "pitch": "Auth and keys for Febasi apps"
+      "pitch": "Auth and keys for apps"
     },
     {
       "symbol": "Mr",
@@ -89,32 +89,32 @@
       "pitch": "Minecraft network since 2020"
     }
   ],
-  "forging": "Soma, Eved and Deck Stage 1.0",
   "release_repos": [
-    {
-      "repo": "ingot",
-      "name": "Ingot",
-      "group": "ba"
-    },
     {
       "repo": "synapse-releases",
       "name": "Synapse",
-      "group": "fe"
+      "symbol": "Sy",
+      "group": "fe",
+      "pitch": "Governed, signed memory for AI agents",
+      "install": "$ npx @febasi/synapse init",
+      "url": "https://github.com/romulofebasi/synapse-releases"
+    },
+    {
+      "repo": "ingot",
+      "name": "Ingot",
+      "symbol": "In",
+      "group": "ba",
+      "pitch": "Private Java libraries, straight from git",
+      "install": "implementation(ingot(\"github.com/org/lib\"))",
+      "url": "https://github.com/romulofebasi/ingot"
     }
   ],
-  "exclude_from_languages": [],
   "born": 2001,
   "platforms": [
     {
-      "name": "iOS",
+      "name": "Apple",
       "stack": "SWIFT  ·  SWIFTUI",
       "group": "fe"
-    },
-    {
-      "name": "Flutter",
-      "stack": "DART  ·  BLOC  ·  MELOS",
-      "group": "ba",
-      "star": true
     },
     {
       "name": "Android",
@@ -122,9 +122,9 @@
       "group": "si"
     },
     {
-      "name": "macOS",
-      "stack": "SWIFTUI  ·  APPKIT",
-      "group": "fe"
+      "name": "Flutter",
+      "stack": "DART  ·  BLOC  ·  MELOS",
+      "group": "ba"
     },
     {
       "name": "Web",
@@ -132,25 +132,15 @@
       "group": "ba"
     },
     {
-      "name": "Desktop",
-      "stack": "ELECTRON  ·  OFFLINE",
-      "group": "si"
-    },
-    {
-      "name": "Systems",
-      "stack": "RUST  ·  C  ·  EMBEDDED",
-      "group": "fe"
-    },
-    {
       "name": "JVM",
-      "stack": "JAVA  ·  GRADLE  ·  MAVEN",
+      "stack": "JAVA  ·  GRADLE",
       "group": "ba"
     },
     {
-      "name": "Agents",
-      "stack": "MCP  ·  CLI  ·  LLM TOOLING",
-      "group": "si"
+      "name": "Systems",
+      "stack": "RUST  ·  C  ·  LINUX",
+      "group": "fe"
     }
   ],
-  "structure_note": "Flutter at scale: modular monorepos with dozens of feature packages."
+  "bio": "I build software where downtime is expensive, and tools for the people who build it. Over the years that meant Java game servers, native iOS and Android apps and large Flutter codebases. Today it means Febasi: memory and tooling for AI agents, compilers and native apps, made in Manaus."
 }

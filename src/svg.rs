@@ -61,9 +61,6 @@ pub const THEMES: [Theme; 2] = [
     },
 ];
 
-/// Spectrum colours: bright on the dark band in both themes.
-pub const EMISSION: [&str; 6] = ["#f2a23b", "#8b5cf6", "#38e0e0", "#34e0a1", "#f4f1ea", "#6b7280"];
-
 impl Theme {
     pub fn group(&self, key: &str) -> &'static str {
         match key {
