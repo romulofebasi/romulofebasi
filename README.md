@@ -3,9 +3,9 @@
   <img alt="Rômulo Lobo. Systems that hold. Tools that disappear. Software engineer and founder of Febasi, in Manaus, Brazil. Shipping since 2014, mostly in regulated, high-traffic systems." src="./assets/hero-light.svg" width="100%">
 </picture>
 
-I build software where downtime is expensive, and tools for the people who build it. Since 2014 that has meant Java game servers, iOS apps, banking systems, a national telecom's self-service app used by tens of millions, fintech and early-stage startups. Most of that work sits behind NDAs, so it stays off this page.
+I build software where downtime is expensive, and tools for the people who build it. Since 2014 that has meant Java game servers, iOS apps, banking systems, a national telecom's self-service app used by tens of millions, fintech and early-stage startups.
 
-What you will find here is [Febasi](https://febasi.com.br), the company I run from Manaus, and the tools it makes: memory for AI agents, a design-token compiler, JVM dependency tooling and a few native apps.
+Today most of my time goes to [Febasi](https://febasi.com.br), the company I run from Manaus, and the tools it makes: memory for AI agents, a design-token compiler, JVM dependency tooling and a few native apps.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/table-dark.svg">
