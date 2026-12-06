@@ -1,0 +1,156 @@
+{
+  "name": "Rômulo Febasi",
+  "symbol": "Ro",
+  "since": 2014,
+  "place": "FEBASI  /  MANAUS, BRAZIL",
+  "headline": [
+    "Systems that hold.",
+    "Tools that disappear."
+  ],
+  "lede": "Software engineer and founder of Febasi. Shipping since 2014 across banking, telecom at 30M+ users, fintech and startups. These days: memory and tooling for AI agents, compilers, and native apps.",
+  "groups": [
+    {
+      "key": "fe",
+      "symbol": "Fe",
+      "label": "AGENT INFRASTRUCTURE"
+    },
+    {
+      "key": "ba",
+      "symbol": "Ba",
+      "label": "DEVELOPER TOOLING"
+    },
+    {
+      "key": "si",
+      "symbol": "Si",
+      "label": "PLATFORMS"
+    }
+  ],
+  "flagships": [
+    {
+      "symbol": "Sy",
+      "name": "Synapse",
+      "group": "fe",
+      "pitch": "Governed, signed memory for AI agents",
+      "detail": "CLI + MCP  ·  NPM @FEBASI/SYNAPSE",
+      "status": "PUBLIC",
+      "public": true
+    },
+    {
+      "symbol": "In",
+      "name": "Ingot",
+      "group": "ba",
+      "pitch": "Git dependencies for Gradle and Maven",
+      "detail": "JAVA  ·  MAVEN CENTRAL  ·  APACHE-2.0",
+      "status": "OPEN SOURCE",
+      "public": true
+    },
+    {
+      "symbol": "So",
+      "name": "Soma",
+      "group": "fe",
+      "pitch": "A macOS cockpit for supervising AI agents",
+      "detail": "SWIFTUI  ·  RUST  ·  ANY CLI AGENT",
+      "status": "IN DEVELOPMENT",
+      "public": false
+    },
+    {
+      "symbol": "Ev",
+      "name": "Eved",
+      "group": "si",
+      "pitch": "One workspace to build and operate services",
+      "detail": "TYPESCRIPT  ·  RBAC  ·  SCHEMA HISTORY",
+      "status": "v1.5  ·  PRIVATE",
+      "public": false
+    }
+  ],
+  "trace": [
+    {
+      "symbol": "Ds",
+      "name": "Deck Stage",
+      "group": "ba",
+      "pitch": "Slides beside a live phone"
+    },
+    {
+      "symbol": "Al",
+      "name": "Alloy",
+      "group": "ba",
+      "pitch": "One design source, every platform"
+    },
+    {
+      "symbol": "Id",
+      "name": "Identity",
+      "group": "si",
+      "pitch": "Auth and keys for Febasi apps"
+    },
+    {
+      "symbol": "Mr",
+      "name": "Minerest",
+      "group": "si",
+      "pitch": "Minecraft network since 2020"
+    }
+  ],
+  "forging": "Soma, Eved and Deck Stage 1.0",
+  "release_repos": [
+    {
+      "repo": "ingot",
+      "name": "Ingot",
+      "group": "ba"
+    },
+    {
+      "repo": "synapse-releases",
+      "name": "Synapse",
+      "group": "fe"
+    }
+  ],
+  "exclude_from_languages": [],
+  "born": 2001,
+  "platforms": [
+    {
+      "name": "iOS",
+      "stack": "SWIFT  ·  SWIFTUI",
+      "group": "fe"
+    },
+    {
+      "name": "Flutter",
+      "stack": "DART  ·  BLOC  ·  MELOS",
+      "group": "ba",
+      "star": true
+    },
+    {
+      "name": "Android",
+      "stack": "KOTLIN  ·  COMPOSE",
+      "group": "si"
+    },
+    {
+      "name": "macOS",
+      "stack": "SWIFTUI  ·  APPKIT",
+      "group": "fe"
+    },
+    {
+      "name": "Web",
+      "stack": "TYPESCRIPT  ·  REACT",
+      "group": "ba"
+    },
+    {
+      "name": "Desktop",
+      "stack": "ELECTRON  ·  OFFLINE",
+      "group": "si"
+    },
+    {
+      "name": "Systems",
+      "stack": "RUST  ·  C  ·  EMBEDDED",
+      "group": "fe"
+    },
+    {
+      "name": "JVM",
+      "stack": "JAVA  ·  GRADLE  ·  MAVEN",
+      "group": "ba"
+    },
+    {
+      "name": "Agents",
+      "stack": "MCP  ·  CLI  ·  LLM TOOLING",
+      "group": "si"
+    }
+  ],
+  "structure_note": "Flutter at scale: modular monorepos with dozens of feature packages."
+}

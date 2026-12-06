@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["src/**"]
+    paths: ["src/**", "data/profile.json", "data/README.md.tpl", "Cargo.*"]
 
 permissions:
   contents: write
@@ -18,20 +18,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Keep the default GITHUB_TOKEN for checkout: its pushes do not trigger
-      # workflows, which keeps the push trigger on src/** from looping.
+      # workflows, which keeps the push trigger above from looping.
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: pip install -r src/requirements.txt
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
       # PROFILE_TOKEN (fine-grained, read-only metadata on all repos) refreshes the
-      # language mix; without it only the public releases list is refreshed.
-      - run: python src/build.py --refresh
+      # language mix; without it only releases and contribution counts refresh.
+      - run: cargo run --release --locked -- --refresh
         env:
           GH_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
       - name: Commit if anything changed
         run: |
-          git add -A assets src/stats.json README.md
+          git add -A assets data/stats.json README.md
           git diff --cached --quiet && exit 0
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "chore: refresh profile assets"
