@@ -30,4 +30,4 @@ Native and Flutter apps, agent tooling and JVM build infrastructure, through [Fe
 
 {{SPECIMENS}}
 
-<sub>Every image here is drawn by a small Rust program in <a href="./src">src/</a>: text is shaped and outlined into the SVG, so nothing is fetched at view time. A weekly workflow keeps the numbers current.</sub>
+<sub>Assayed by a small Rust program in <a href="./src">src/</a>. Every letter here is drawn as an outline, so nothing loads from anywhere else. Re-assayed every Monday.</sub>

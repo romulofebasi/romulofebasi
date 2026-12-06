@@ -61,7 +61,8 @@
     {
       "symbol": "Al",
       "name": "Alloy",
-      "pitch": "One design spec, every platform"
+      "pitch": "One design spec, every platform",
+      "seal": "alloy"
     },
     {
       "seal": "identity",
@@ -72,7 +73,8 @@
     {
       "symbol": "Mr",
       "name": "Minerest",
-      "pitch": "Minecraft network since 2020"
+      "pitch": "Minecraft network since 2020",
+      "seal": "minerest"
     }
   ],
   "release_repos": [

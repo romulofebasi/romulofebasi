@@ -10,6 +10,12 @@ use std::path::Path;
 use crate::svg::{Doc, Theme};
 use crate::text::{Anchor, Font, Style, num};
 
+/// Servo's idle loop, from Eved's own `servo.css` (servoLook and servoBlink).
+const IDLE: &str = ".look{transform-box:fill-box;transform-origin:center;animation:look 7s ease-in-out 1s infinite;}\
+@keyframes look{0%,28%{transform:translateX(0);}32%,48%{transform:translateX(-1.4px);}52%,68%{transform:translateX(0);}72%,88%{transform:translateX(1.4px);}92%,100%{transform:translateX(0);}}\
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 4.5s 1s infinite;}\
+@keyframes blink{0%,90%,100%{transform:scaleY(1);}95%{transform:scaleY(.12);}}";
+
 /// Draws the seal `name` with its top-left corner at (x, y), `size` pixels wide.
 pub fn draw(doc: &mut Doc, root: &Path, name: &str, x: f32, y: f32, size: f32, class: &str) {
     let path = root.join("brand/seals").join(format!("{name}.svg"));
@@ -30,6 +36,15 @@ pub fn draw(doc: &mut Doc, root: &Path, name: &str, x: f32, y: f32, size: f32, c
             .replace(&format!("id=\"{id}\""), &format!("id=\"{prefix}-{id}\""))
             .replace(&format!("url(#{id})"), &format!("url(#{prefix}-{id})"))
             .replace(&format!("href=\"#{id}\""), &format!("href=\"#{prefix}-{id}\""));
+    }
+    if name == "eved" {
+        // Servo, Eved's mascot, keeps its idle loop: a glance left and right, and a blink.
+        inner = inner.replacen("<g fill=\"#FFC56B\">", "<g class=\"look\"><g class=\"blink\" fill=\"#FFC56B\">", 1).replacen(
+            "<circle cx=\"29.5\" cy=\"24\" r=\"3\"></circle></g>",
+            "<circle cx=\"29.5\" cy=\"24\" r=\"3\"></circle></g></g>",
+            1,
+        );
+        doc.motion(IDLE);
     }
     let s = size / 48.0;
     let _ = write!(
