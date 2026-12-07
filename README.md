@@ -21,7 +21,7 @@ Native and Flutter apps, agent tooling and JVM build infrastructure, through [Fe
 
 [febasi.com.br](https://febasi.com.br) · [LinkedIn](https://www.linkedin.com/in/romulo-lobo/) · [X](https://x.com/romulofebasi) · [romulo@febasi.com.br](mailto:romulo@febasi.com.br)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/surface-dark.svg"><img alt="94% of my 6,658 contributions in the last 12 months went to private repositories. The graph below is only the surface." src="./assets/surface-light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/surface-dark.svg"><img alt="94% of my 6,968 contributions in the last 12 months went to private repositories. The graph below is only the surface." src="./assets/surface-light.svg" width="100%"></picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg">
@@ -29,6 +29,6 @@ Native and Flutter apps, agent tooling and JVM build infrastructure, through [Fe
 </picture>
 
 <a href="https://github.com/romulofebasi/synapse-releases"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/specimen-synapse-releases-dark.svg"><img alt="Synapse, public: Governed, signed memory for AI agents. Latest release v1.5.1 on 2026-10-18. Install with $ npx @febasi/synapse init" src="./assets/specimen-synapse-releases-light.svg" width="49%"></picture></a>
-<a href="https://github.com/romulofebasi/ingot"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/specimen-ingot-dark.svg"><img alt="Ingot, public: Private Java libraries, straight from git. Latest release v0.11.1 on 2026-12-05. Install with implementation(ingot(&quot;github.com/org/lib&quot;))" src="./assets/specimen-ingot-light.svg" width="49%"></picture></a>
+<a href="https://github.com/romulofebasi/ingot"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/specimen-ingot-dark.svg"><img alt="Ingot, public: Private Java libraries, straight from git. Latest release v0.12.0 on 2026-12-06. Install with implementation(ingot(&quot;github.com/org/lib&quot;))" src="./assets/specimen-ingot-light.svg" width="49%"></picture></a>
 
 <sub>Assayed by a small Rust program in <a href="./src">src/</a>. Every letter here is drawn as an outline, so nothing loads from anywhere else. Re-assayed every Monday.</sub>
